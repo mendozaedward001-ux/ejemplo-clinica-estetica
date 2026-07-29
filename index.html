@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clínica Estética Bella Piel | Medicina Estética</title>
+<meta name="description" content="Clínica estética Bella Piel — tratamientos faciales, botox, ácido hialurónico y microneedling. Agenda tu cita por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold: #C9A45C;
+    --gold-soft: #E8D5AE;
+    --pink: #F3DDD6;
+    --pink-pale: #FBF0EC;
+    --beige: #F3EDE1;
+    --white: #FFFFFF;
+    --text: #3B322C;
+    --text-soft: #8A7C71;
+    --dark: #2A231F;
+    --shadow: 0 24px 60px rgba(60, 45, 30, 0.1);
+    --radius: 22px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Jost', sans-serif;background:var(--white);color:var(--text);overflow-x:hidden;line-height:1.7;font-weight:300;}
+  h1,h2,h3,h4{font-family:'Cormorant Garamond', serif;color:var(--dark);font-weight:500;}
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;}
+  img{max-width:100%;display:block;}
+  ::selection{background:var(--gold-soft);color:var(--dark);}
+  ::-webkit-scrollbar{width:9px;}
+  ::-webkit-scrollbar-track{background:var(--pink-pale);}
+  ::-webkit-scrollbar-thumb{background:var(--gold);border-radius:10px;}
+  .container{max-width:1180px;margin:0 auto;padding:0 24px;}
+
+  .demo-badge{
+    position:fixed;bottom:18px;left:18px;z-index:1001;
+    background:var(--dark);color:#fff;font-size:.7rem;letter-spacing:.5px;
+    padding:8px 14px;border-radius:30px;opacity:.85;
+    font-family:'Jost',sans-serif;
+  }
+
+  /* ---------- NAV ---------- */
+  .navbar{position:fixed;top:0;left:0;width:100%;z-index:1000;padding:22px 0;transition:all .4s ease;background:rgba(255,255,255,0.65);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid transparent;}
+  .navbar.scrolled{padding:14px 0;background:rgba(255,255,255,0.94);border-bottom:1px solid var(--pink);box-shadow:0 10px 30px rgba(60,45,30,0.06);}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;}
+  .logo{font-family:'Cormorant Garamond', serif;font-size:1.5rem;font-weight:600;letter-spacing:.5px;color:var(--dark);}
+  .logo em{font-style:italic;color:var(--gold);}
+  .nav-links{display:flex;gap:24px;font-size:.82rem;letter-spacing:.4px;text-transform:uppercase;}
+  .nav-links a{position:relative;color:var(--text);transition:color .3s;white-space:nowrap;}
+  .nav-links a::after{content:'';position:absolute;left:0;bottom:-6px;width:0;height:1px;background:var(--gold);transition:width .3s;}
+  .nav-links a:hover{color:var(--gold);}
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{background:var(--dark);color:#fff!important;padding:12px 26px;border-radius:30px;font-size:.82rem;letter-spacing:.5px;text-transform:uppercase;transition:all .3s;white-space:nowrap;}
+  .nav-cta:hover{background:var(--gold);transform:translateY(-2px);}
+  .nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+  .nav-toggle span{width:26px;height:1.5px;background:var(--dark);}
+
+  /* ---------- HERO ---------- */
+  .hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:140px 24px 60px;
+    background:linear-gradient(160deg, var(--pink-pale) 0%, var(--white) 55%, var(--beige) 100%);}
+  .hero-deco{position:absolute;border-radius:50%;opacity:.5;filter:blur(2px);}
+  .deco-ring{width:480px;height:480px;border:1px solid var(--gold-soft);top:-120px;right:-140px;}
+  .deco-fill{width:340px;height:340px;background:radial-gradient(circle, var(--pink) 0%, transparent 70%);bottom:-100px;left:-100px;filter:blur(40px);}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:center;position:relative;z-index:2;width:100%;max-width:1180px;margin:0 auto;}
+  .hero-eyebrow{display:flex;align-items:center;gap:12px;font-size:.8rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:26px;}
+  .hero-eyebrow .line{width:40px;height:1px;background:var(--gold);}
+  .hero h1{font-size:clamp(2.6rem, 5.2vw, 4.4rem);line-height:1.12;margin-bottom:26px;}
+  .hero h1 em{font-style:italic;color:var(--gold);}
+  .hero p{font-size:1.1rem;color:var(--text-soft);max-width:460px;margin-bottom:40px;}
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap;}
+  .btn{padding:16px 32px;border-radius:40px;font-size:.9rem;letter-spacing:.5px;text-transform:uppercase;display:inline-flex;align-items:center;gap:10px;transition:all .35s;cursor:pointer;}
+  .btn-gold{background:var(--gold);color:#fff;box-shadow:0 16px 32px rgba(201,164,92,0.35);}
+  .btn-gold:hover{background:var(--dark);transform:translateY(-3px);}
+  .btn-outline{background:transparent;color:var(--dark);border:1px solid var(--dark);}
+  .btn-outline:hover{background:var(--dark);color:#fff;transform:translateY(-3px);}
+
+  .hero-visual{position:relative;aspect-ratio:3/4;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+    background:linear-gradient(150deg, var(--pink) 0%, var(--gold-soft) 100%);
+    display:flex;align-items:center;justify-content:center;text-align:center;}
+  .hero-visual::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 20%, rgba(255,255,255,0.5), transparent 55%);}
+  .hero-illustration{width:78%;max-width:320px;height:auto;position:relative;z-index:1;}
+  .hero-illustration .ring-bg{fill:rgba(255,255,255,0.35);stroke:rgba(255,255,255,0.6);stroke-width:1;}
+  .hero-illustration .face-line, .hero-illustration .hair-line, .hero-illustration .neck-line{fill:none;stroke:var(--dark);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.75;}
+  .hero-illustration .hair-line{stroke:var(--gold);opacity:.9;}
+  .hero-illustration .sprig path{fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;}
+  .hero-illustration .sprig .leaf-fill{fill:rgba(201,164,92,0.25);stroke:var(--gold);}
+  .hero-illustration .dot{fill:var(--gold);opacity:.7;}
+  .hero-card{position:absolute;bottom:28px;left:28px;right:28px;background:rgba(255,255,255,0.9);backdrop-filter:blur(6px);border-radius:16px;padding:18px 22px;display:flex;gap:16px;align-items:center;box-shadow:0 14px 30px rgba(60,45,30,0.12);}
+  .hero-card .num{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--gold);font-weight:600;}
+  .hero-card .lbl{font-size:.72rem;color:var(--text-soft);text-transform:uppercase;letter-spacing:.5px;}
+
+  .scroll-hint{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text-soft);font-size:.7rem;letter-spacing:3px;text-transform:uppercase;z-index:2;}
+  .scroll-hint .line{width:1px;height:36px;background:linear-gradient(180deg,var(--gold),transparent);animation:scrollLine 1.8s infinite;}
+  @keyframes scrollLine{0%{transform:scaleY(0);transform-origin:top;}50%{transform:scaleY(1);transform-origin:top;}51%{transform-origin:bottom;}100%{transform:scaleY(0);transform-origin:bottom;}}
+
+  /* ---------- SECTION GENERIC ---------- */
+  section{padding:120px 0;position:relative;}
+  .section-tag{display:flex;align-items:center;gap:12px;justify-content:center;font-size:.8rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:18px;}
+  .section-tag .line{width:32px;height:1px;background:var(--gold);}
+  .section-title{font-size:clamp(2.1rem, 4vw, 3.2rem);margin-bottom:20px;}
+  .section-title em{font-style:italic;color:var(--gold);}
+  .section-desc{color:var(--text-soft);max-width:600px;font-size:1.05rem;}
+  .center{text-align:center;margin-left:auto;margin-right:auto;}
+
+  .reveal{opacity:0;transform:translateY(50px);transition:opacity .9s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1);}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+  .reveal-scale{opacity:0;transform:scale(.92);transition:opacity .8s ease, transform .8s ease;}
+  .reveal-scale.visible{opacity:1;transform:scale(1);}
+  .reveal-left{opacity:0;transform:translateX(-50px);transition:opacity .8s ease, transform .8s ease;}
+  .reveal-left.visible{opacity:1;transform:translateX(0);}
+  .reveal-right{opacity:0;transform:translateX(50px);transition:opacity .8s ease, transform .8s ease;}
+  .reveal-right.visible{opacity:1;transform:translateX(0);}
+
+  /* ---------- SERVICIOS ---------- */
+  .services{background:var(--pink-pale);}
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:60px;}
+  .service-card{background:var(--white);border-radius:var(--radius);padding:42px 34px;transition:transform .45s cubic-bezier(.22,1,.36,1), box-shadow .45s ease;position:relative;overflow:hidden;border:1px solid rgba(201,164,92,0.15);}
+  .service-card::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .4s ease;}
+  .service-card:hover{transform:translateY(-10px);box-shadow:var(--shadow);}
+  .service-card:hover::after{transform:scaleX(1);}
+  .service-num{font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--gold);letter-spacing:2px;margin-bottom:18px;display:block;}
+  .service-icon{width:54px;height:54px;border-radius:50%;background:var(--pink);display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:22px;}
+  .service-card h3{font-size:1.5rem;margin-bottom:12px;}
+  .service-card p{color:var(--text-soft);font-size:.92rem;}
+
+  /* ---------- ANTES Y DESPUES ---------- */
+  .before-after{background:var(--white);}
+  .ba-note{max-width:600px;margin:0 auto 20px;text-align:center;font-size:.82rem;color:var(--text-soft);font-style:italic;}
+  .ba-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:56px;}
+  .ba-card{border-radius:var(--radius);overflow:hidden;box-shadow:0 16px 40px rgba(60,45,30,0.08);border:1px solid rgba(201,164,92,0.15);}
+  .ba-split{display:grid;grid-template-columns:1fr 1fr;aspect-ratio:1/1;position:relative;}
+  .ba-half{display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;}
+  .ba-half.before{background:linear-gradient(160deg, #E7DCD3, #D8C9BC);}
+  .ba-half.after{background:linear-gradient(160deg, var(--pink), var(--gold-soft));}
+  .ba-half span.tag{position:absolute;top:12px;font-size:.68rem;letter-spacing:1.5px;text-transform:uppercase;background:rgba(255,255,255,0.85);color:var(--dark);padding:4px 12px;border-radius:20px;}
+  .ba-half.before span.tag{left:12px;}
+  .ba-half.after span.tag{right:12px;}
+  .ba-half .ph{color:rgba(59,50,44,0.5);font-size:.72rem;padding:14px;}
+  .ba-divider{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;transform:translateX(-1px);z-index:2;}
+  .ba-divider::before{content:'↔';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;color:var(--gold);width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;box-shadow:0 6px 16px rgba(0,0,0,0.15);}
+  .ba-body{padding:22px 24px;background:var(--white);}
+  .ba-body h4{font-size:1.2rem;margin-bottom:6px;}
+  .ba-body p{font-size:.85rem;color:var(--text-soft);}
+
+  /* ---------- POR QUE ELEGIRNOS ---------- */
+  .why{background:var(--beige);}
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:56px;}
+  .why-item{text-align:center;padding:20px;}
+  .why-icon{width:64px;height:64px;margin:0 auto 18px;border-radius:50%;background:var(--white);display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 12px 26px rgba(60,45,30,0.08);}
+  .why-item h4{font-size:1.1rem;margin-bottom:8px;}
+  .why-item p{font-size:.85rem;color:var(--text-soft);}
+
+  /* ---------- ASISTENTE IA WHATSAPP ---------- */
+  .wa-demo{background:var(--pink-pale);}
+  .phone-mock{width:340px;max-width:100%;margin:56px auto 0;background:#111;border-radius:38px;padding:12px;box-shadow:0 30px 70px rgba(42,35,31,0.25);position:relative;}
+  .phone-notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:120px;height:20px;background:#111;border-bottom-left-radius:14px;border-bottom-right-radius:14px;z-index:3;}
+  .wa-screen{background:#ECE5DD;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;height:560px;}
+  .wa-header{background:#075E54;color:#fff;display:flex;align-items:center;gap:10px;padding:14px 14px 12px;flex-shrink:0;}
+  .wa-back{font-size:1.1rem;}
+  .wa-avatar{width:34px;height:34px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:600;font-family:'Jost',sans-serif;flex-shrink:0;}
+  .wa-contact{flex:1;display:flex;flex-direction:column;font-family:'Jost',sans-serif;}
+  .wa-contact strong{font-size:.85rem;font-weight:500;}
+  .wa-contact span{font-size:.68rem;color:rgba(255,255,255,0.75);display:flex;align-items:center;gap:4px;}
+  .wa-dot{width:6px;height:6px;border-radius:50%;background:#8ff0b0;display:inline-block;}
+  .wa-icons{font-size:.85rem;opacity:.9;}
+  .wa-body{flex:1;overflow-y:auto;padding:16px 12px;display:flex;flex-direction:column;gap:10px;
+    background-color:#ECE5DD;
+    background-image:radial-gradient(rgba(0,0,0,0.02) 1px, transparent 1px);
+    background-size:14px 14px;}
+  .wa-daylabel{align-self:center;background:#E1F2FB;color:#5b6a71;font-size:.68rem;padding:4px 12px;border-radius:8px;margin-bottom:4px;font-family:'Jost',sans-serif;}
+  .wa-bubble{font-family:'Jost',sans-serif;font-size:.82rem;line-height:1.5;padding:8px 10px 6px;border-radius:9px;max-width:82%;position:relative;box-shadow:0 1px 1px rgba(0,0,0,0.08);color:#111;}
+  .wa-bubble.in{align-self:flex-start;background:#fff;border-top-left-radius:2px;}
+  .wa-bubble.out{align-self:flex-end;background:#DCF8C6;border-top-right-radius:2px;}
+  .wa-time{display:block;text-align:right;font-size:.62rem;color:#8f9a93;margin-top:4px;}
+  .wa-check{color:#53bdeb;font-weight:700;}
+  .wa-bubble.typing{display:flex;gap:4px;align-items:center;padding:12px 14px;}
+  .wa-bubble.typing span{width:6px;height:6px;border-radius:50%;background:#9aa89e;animation:typingDot 1.2s infinite;}
+  .wa-bubble.typing span:nth-child(2){animation-delay:.2s;}
+  .wa-bubble.typing span:nth-child(3){animation-delay:.4s;}
+  @keyframes typingDot{0%,60%,100%{opacity:.3;transform:translateY(0);}30%{opacity:1;transform:translateY(-3px);}}
+  .wa-inputbar{flex-shrink:0;background:#F0F0F0;margin:8px;border-radius:24px;padding:10px 16px;font-family:'Jost',sans-serif;font-size:.78rem;color:#8f8f8f;display:flex;align-items:center;justify-content:space-between;}
+
+  /* ---------- CONTACTO ---------- */
+  .contact{background:var(--white);}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;}
+  .contact-list{margin-top:34px;display:flex;flex-direction:column;gap:24px;}
+  .contact-item{display:flex;gap:18px;align-items:flex-start;}
+  .contact-icon{width:48px;height:48px;flex-shrink:0;border-radius:50%;background:var(--pink-pale);display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:var(--gold);}
+  .contact-item h4{font-size:1rem;margin-bottom:4px;color:var(--dark);font-family:'Jost',sans-serif;font-weight:500;}
+  .contact-item p, .contact-item a{color:var(--text-soft);font-size:.92rem;}
+  .contact-item a:hover{color:var(--gold);}
+  .hours-table{margin-top:8px;font-size:.88rem;color:var(--text-soft);}
+  .hours-table div{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--pink-pale);max-width:280px;}
+  .hours-table span:last-child{color:var(--dark);}
+
+  .contact-card{background:linear-gradient(160deg, var(--dark) 0%, #40352c 100%);border-radius:var(--radius);padding:50px 42px;color:#fff;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;}
+  .contact-card::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle, rgba(201,164,92,0.25), transparent 70%);}
+  .contact-card h3{color:#fff;font-size:1.8rem;margin-bottom:14px;position:relative;z-index:2;}
+  .contact-card p{color:rgba(255,255,255,0.7);margin-bottom:30px;font-size:.95rem;position:relative;z-index:2;}
+  .whatsapp-btn{background:#25d366;color:#fff;padding:17px 34px;border-radius:50px;font-size:.9rem;letter-spacing:.5px;text-transform:uppercase;display:inline-flex;align-items:center;gap:12px;box-shadow:0 16px 34px rgba(37,211,102,0.3);transition:transform .3s;position:relative;z-index:2;width:fit-content;}
+  .whatsapp-btn:hover{transform:translateY(-3px) scale(1.02);}
+
+  footer{background:var(--dark);color:rgba(255,255,255,0.65);padding:44px 0 30px;text-align:center;font-size:.85rem;}
+  footer .footer-logo{font-family:'Cormorant Garamond',serif;color:#fff;font-size:1.5rem;margin-bottom:10px;}
+  footer .footer-logo em{font-style:italic;color:var(--gold);}
+  footer p{margin-bottom:6px;}
+
+  .wa-float{position:fixed;bottom:26px;right:26px;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(37,211,102,0.5);z-index:999;font-size:1.5rem;color:#fff;animation:float 3s ease-in-out infinite;}
+  @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+
+  @media (max-width: 980px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-visual{max-width:420px;margin:0 auto;}
+    .services-grid{grid-template-columns:repeat(2,1fr);}
+    .ba-grid{grid-template-columns:repeat(2,1fr);}
+    .why-grid{grid-template-columns:repeat(2,1fr);}
+    .contact-grid{grid-template-columns:1fr;}
+  }
+  @media (max-width: 940px){
+    .nav-links{position:fixed;top:0;right:-100%;width:72%;height:100vh;background:var(--white);flex-direction:column;justify-content:center;align-items:center;gap:30px;transition:right .4s ease;box-shadow:-10px 0 40px rgba(0,0,0,0.1);}
+    .nav-links.open{right:0;}
+    .nav-toggle{display:flex;}
+    .nav-cta{display:none;}
+  }
+  @media (max-width: 600px){
+    .services-grid, .ba-grid, .why-grid{grid-template-columns:1fr;}
+    section{padding:80px 0;}
+    .phone-mock{width:100%;max-width:320px;}
+    .wa-screen{height:500px;}
+  }
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;}}
+</style>
+</head>
+<body>
+
+<div class="demo-badge">Página de ejemplo — datos ficticios</div>
+
+<!-- ============ NAV ============ -->
+<nav class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="#inicio" class="logo">Bella <em>Piel</em></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#resultados">Resultados</a></li>
+      <li><a href="#asistente">Asistente IA</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <a href="https://wa.me/521234567890?text=Hola%2C%20quiero%20agendar%20una%20cita" target="_blank" rel="noopener noreferrer" class="nav-cta">Agendar cita</a>
+    <div class="nav-toggle" id="navToggle"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="inicio">
+  <div class="hero-deco deco-ring"></div>
+  <div class="hero-deco deco-fill"></div>
+  <div class="hero-grid">
+    <div>
+      <div class="hero-eyebrow reveal"><span class="line"></span> Medicina estética facial</div>
+      <h1 class="reveal">Realza tu belleza <em>natural</em>, con resultados que se notan</h1>
+      <p class="reveal">En Bella Piel combinamos tecnología de vanguardia y un trato cercano para ayudarte a verte y sentirte mejor. Tratamientos faciales personalizados, siempre en manos expertas.</p>
+      <div class="hero-actions reveal">
+        <a href="https://wa.me/521234567890?text=Hola%2C%20quiero%20agendar%20una%20cita" target="_blank" rel="noopener noreferrer" class="btn btn-gold">💬 Agenda por WhatsApp</a>
+        <a href="#servicios" class="btn btn-outline">Ver tratamientos</a>
+      </div>
+    </div>
+    <div class="hero-visual reveal-right">
+      <svg class="hero-illustration" viewBox="0 0 300 380" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="150" cy="190" r="128" class="ring-bg"></circle>
+        <path class="face-line" d="M118,88 C96,90 82,112 84,138 C86,158 98,168 96,182 C95,190 86,193 85,201 C84,209 94,214 104,217 C111,219 116,224 118,233 C120,242 117,251 124,258 C130,264 141,262 147,269 C153,276 149,285 157,292 C163,297 174,296 179,303 L179,318"></path>
+        <path class="face-line" d="M118,88 C130,72 152,66 170,74 C192,84 200,108 196,130 C193,148 182,156 184,170"></path>
+        <path class="hair-line" d="M118,88 C104,58 122,30 152,26 C186,22 214,44 220,76 C226,110 210,132 214,158 C217,178 232,188 230,206"></path>
+        <path class="neck-line" d="M179,318 C200,310 212,292 210,270"></path>
+        <g class="sprig" transform="translate(70,270) rotate(-18)">
+          <path d="M0,40 C4,20 2,4 0,-10"></path>
+          <path d="M0,10 C10,4 18,-4 20,-14 C10,-12 2,-4 0,10 Z" class="leaf-fill"></path>
+          <path d="M0,24 C-10,18 -18,10 -20,0 C-10,0 -2,10 0,24 Z" class="leaf-fill"></path>
+        </g>
+        <circle cx="228" cy="100" r="3" class="dot"></circle>
+        <circle cx="242" cy="118" r="2" class="dot"></circle>
+      </svg>
+      <div class="hero-card">
+        <div class="num">+8</div>
+        <div class="lbl">Años de<br>experiencia*</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>Descubre más</span><div class="line"></div></div>
+</header>
+
+<!-- ============ SERVICIOS ============ -->
+<section class="services" id="servicios">
+  <div class="container">
+    <div class="section-tag center"><span class="line"></span>Tratamientos<span class="line"></span></div>
+    <h2 class="section-title center">Cuidado facial <em>a tu medida</em></h2>
+    <p class="section-desc center">Diseñamos cada tratamiento según las necesidades de tu piel, con protocolos seguros y resultados naturales.</p>
+
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <span class="service-num">01</span>
+        <div class="service-icon">✨</div>
+        <h3>Tratamientos Faciales</h3>
+        <p>Protocolos de hidratación profunda y luminosidad, personalizados según tu tipo de piel y sus necesidades específicas.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-num">02</span>
+        <div class="service-icon">💧</div>
+        <h3>Limpieza Profunda</h3>
+        <p>Extracción de impurezas y exfoliación suave para una piel visiblemente más limpia, uniforme y renovada.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-num">03</span>
+        <div class="service-icon">🌿</div>
+        <h3>Botox</h3>
+        <p>Suaviza líneas de expresión con resultados naturales, aplicado por profesionales certificados.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-num">04</span>
+        <div class="service-icon">💎</div>
+        <h3>Ácido Hialurónico</h3>
+        <p>Relleno y definición facial para recuperar volumen de forma armoniosa y sutil.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-num">05</span>
+        <div class="service-icon">🪡</div>
+        <h3>Microneedling</h3>
+        <p>Estimula la producción de colágeno para mejorar textura, poros y marcas de acné.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-num">06</span>
+        <div class="service-icon">📋</div>
+        <h3>Valoración Personalizada</h3>
+        <p>Antes de cualquier tratamiento, evaluamos tu piel y objetivos para recomendarte el mejor plan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ANTES Y DESPUES ============ -->
+<section class="before-after" id="resultados">
+  <div class="container">
+    <div class="section-tag center"><span class="line"></span>Resultados<span class="line"></span></div>
+    <h2 class="section-title center">Antes y <em>después</em></h2>
+    <p class="ba-note">* Imágenes de ejemplo (placeholder) para esta demo — al contratar el servicio real se sustituyen por fotografías reales de pacientes, con su consentimiento.</p>
+
+    <div class="ba-grid">
+      <div class="ba-card reveal-scale">
+        <div class="ba-split">
+          <div class="ba-half before"><span class="tag">Antes</span><span class="ph">🤍<br>Foto ejemplo</span></div>
+          <div class="ba-half after"><span class="tag">Después</span><span class="ph">✨<br>Foto ejemplo</span></div>
+          <div class="ba-divider"></div>
+        </div>
+        <div class="ba-body"><h4>Botox</h4><p>Reducción de líneas de expresión — resultado a las 2 semanas*</p></div>
+      </div>
+      <div class="ba-card reveal-scale">
+        <div class="ba-split">
+          <div class="ba-half before"><span class="tag">Antes</span><span class="ph">🤍<br>Foto ejemplo</span></div>
+          <div class="ba-half after"><span class="tag">Después</span><span class="ph">✨<br>Foto ejemplo</span></div>
+          <div class="ba-divider"></div>
+        </div>
+        <div class="ba-body"><h4>Ácido Hialurónico</h4><p>Recuperación de volumen facial — resultado inmediato*</p></div>
+      </div>
+      <div class="ba-card reveal-scale">
+        <div class="ba-split">
+          <div class="ba-half before"><span class="tag">Antes</span><span class="ph">🤍<br>Foto ejemplo</span></div>
+          <div class="ba-half after"><span class="tag">Después</span><span class="ph">✨<br>Foto ejemplo</span></div>
+          <div class="ba-divider"></div>
+        </div>
+        <div class="ba-body"><h4>Microneedling</h4><p>Mejora de textura y poros — resultado tras 3 sesiones*</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ POR QUE ELEGIRNOS ============ -->
+<section class="why" id="nosotros">
+  <div class="container">
+    <div class="section-tag center"><span class="line"></span>Por qué elegirnos<span class="line"></span></div>
+    <h2 class="section-title center">Confianza en <em>cada detalle</em></h2>
+    <div class="why-grid">
+      <div class="why-item reveal">
+        <div class="why-icon">🩺</div>
+        <h4>Profesionales certificados</h4>
+        <p>Equipo médico especializado en estética facial.</p>
+      </div>
+      <div class="why-item reveal">
+        <div class="why-icon">🔬</div>
+        <h4>Tecnología de vanguardia</h4>
+        <p>Equipos y protocolos actualizados y seguros.</p>
+      </div>
+      <div class="why-item reveal">
+        <div class="why-icon">🤍</div>
+        <h4>Trato personalizado</h4>
+        <p>Cada plan se adapta a ti, no al revés.</p>
+      </div>
+      <div class="why-item reveal">
+        <div class="why-icon">📍</div>
+        <h4>Ubicación céntrica</h4>
+        <p>Fácil acceso y ambiente cómodo y privado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ASISTENTE IA WHATSAPP ============ -->
+<section class="wa-demo" id="asistente">
+  <div class="container">
+    <div class="section-tag center"><span class="line"></span>Simulación<span class="line"></span></div>
+    <h2 class="section-title center">Así atendería tu <em>Asistente de WhatsApp con IA</em></h2>
+    <p class="section-desc center">Responde preguntas frecuentes y agenda citas automáticamente, las 24 horas, sin que nadie del equipo tenga que estar pendiente del celular.</p>
+
+    <div class="phone-mock reveal-scale">
+      <div class="phone-notch"></div>
+      <div class="wa-screen">
+        <div class="wa-header">
+          <span class="wa-back">←</span>
+          <div class="wa-avatar">BP</div>
+          <div class="wa-contact"><strong>Bella Piel · Asistente</strong><span><i class="wa-dot"></i> en línea</span></div>
+          <div class="wa-icons">📹&nbsp;&nbsp;📞&nbsp;&nbsp;⋮</div>
+        </div>
+        <div class="wa-body">
+          <div class="wa-daylabel">Hoy</div>
+
+          <div class="wa-bubble in">¿Tienen disponibilidad esta semana para limpieza facial?<span class="wa-time">10:14</span></div>
+
+          <div class="wa-bubble out">¡Hola! 👋 Claro que sí, esta semana tenemos disponibilidad:<br>🗓️ Miércoles – 3:00 pm<br>🗓️ Jueves – 11:00 am<br>🗓️ Viernes – 5:00 pm<br><br>¿Cuál horario te queda mejor?<span class="wa-time">10:14 <span class="wa-check">✓✓</span></span></div>
+
+          <div class="wa-bubble in">El jueves 11am está perfecto<span class="wa-time">10:15</span></div>
+
+          <div class="wa-bubble out">Perfecto ✨ Te dejo agendada tu Limpieza Facial para el <strong>jueves 11:00 am</strong>. Te enviaré un recordatorio un día antes. ¡Nos vemos pronto!<span class="wa-time">10:15 <span class="wa-check">✓✓</span></span></div>
+
+          <div class="wa-bubble in">¿Cuánto cuesta el tratamiento de botox?<span class="wa-time">10:17</span></div>
+
+          <div class="wa-bubble out">El tratamiento de Botox tiene un costo desde $3,200 MXN por zona 💉 Puede variar según la valoración.<br><br>Si quieres, te agendo una valoración gratuita para darte un precio exacto. ¿Te gustaría?<span class="wa-time">10:17 <span class="wa-check">✓✓</span></span></div>
+
+          <div class="wa-bubble in">Sí, por favor<span class="wa-time">10:18</span></div>
+
+          <div class="wa-bubble out typing"><span></span><span></span><span></span></div>
+        </div>
+        <div class="wa-inputbar">
+          <span>Escribe un mensaje</span>
+          <div class="wa-mic">🎤</div>
+        </div>
+      </div>
+    </div>
+    <p class="ba-note" style="margin-top:24px;">* Simulación ilustrativa para esta demo — no está conectada a un WhatsApp real. El asistente real se integra a tu número de WhatsApp y agenda directo en tu calendario.</p>
+  </div>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section class="contact" id="contacto">
+  <div class="container contact-grid">
+    <div class="reveal-left">
+      <div class="section-tag" style="justify-content:flex-start;"><span class="line"></span>Contacto</div>
+      <h2 class="section-title">Agenda tu <em>valoración</em></h2>
+      <p class="section-desc">Escríbenos por WhatsApp y con gusto resolvemos tus dudas antes de tu primera cita.</p>
+
+      <div class="contact-list">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div><h4>Dirección</h4><p>Av. Reforma 123, Col. Centro<br>Ciudad de México (ejemplo)</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📱</div>
+          <div><h4>WhatsApp</h4><a href="https://wa.me/521234567890" target="_blank" rel="noopener noreferrer">+52 123 456 7890 (ejemplo)</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <h4>Horario</h4>
+            <div class="hours-table">
+              <div><span>Lunes a Viernes</span><span>9:00 – 19:00</span></div>
+              <div><span>Sábados</span><span>9:00 – 14:00</span></div>
+              <div><span>Domingos</span><span>Cerrado</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-card reveal-right">
+      <h3>¿Lista para tu cita?</h3>
+      <p>Agenda tu valoración inicial en segundos, directo por WhatsApp.</p>
+      <a href="https://wa.me/521234567890?text=Hola%2C%20quiero%20agendar%20una%20cita" target="_blank" rel="noopener noreferrer" class="whatsapp-btn">💬 Escribir por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-logo">Bella <em>Piel</em></div>
+    <p>Clínica Estética — Ciudad de México (ejemplo)</p>
+    <p style="margin-top:14px;">© <span id="year"></span> Clínica Estética Bella Piel. Página de demostración con datos ficticios.</p>
+  </div>
+</footer>
+
+<a href="https://wa.me/521234567890?text=Hola%2C%20quiero%20agendar%20una%20cita" target="_blank" rel="noopener noreferrer" class="wa-float" aria-label="Agendar por WhatsApp">💬</a>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => observer.observe(el));
+
+  const ring = document.querySelector('.deco-ring');
+  const fill = document.querySelector('.deco-fill');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (ring) ring.style.transform = `translateY(${y * 0.15}px) rotate(${y*0.02}deg)`;
+    if (fill) fill.style.transform = `translateY(${-y * 0.1}px)`;
+  }, { passive: true });
+</script>
+
+</body>
+</html>
